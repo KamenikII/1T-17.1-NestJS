@@ -1,0 +1,9 @@
+node_modules
+dist
+coverage
+*.log
+*.map
+.turbo
+.next
+**/*.d.ts
+
