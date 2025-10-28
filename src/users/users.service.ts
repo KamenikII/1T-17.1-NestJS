@@ -1,4 +1,8 @@
-import { Injectable, NotFoundException, ConflictException } from '@nestjs/common';
+import {
+  Injectable,
+  NotFoundException,
+  ConflictException,
+} from '@nestjs/common';
 import { CreateUserDto } from './dto/create-user.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
 import { User } from './entities/user.entity';
@@ -10,7 +14,9 @@ export class UsersService {
   private nextId = 1;
 
   create(dto: CreateUserDto): User {
-    const existing = this.users.find(u => u.email.toLowerCase() === dto.email.toLowerCase());
+    const existing = this.users.find(
+      (u) => u.email.toLowerCase() === dto.email.toLowerCase(),
+    );
     if (existing) {
       throw new ConflictException('Email already registered');
     }
@@ -31,7 +37,7 @@ export class UsersService {
   }
 
   findOne(id: number): User {
-    const user = this.users.find(u => u.id === id);
+    const user = this.users.find((u) => u.id === id);
     if (!user) throw new NotFoundException(`User with id ${id} not found`);
     return user;
   }
@@ -40,15 +46,17 @@ export class UsersService {
     const user = this.findOne(id);
     if (dto.password) {
       user.passwordHash = bcrypt.hashSync(dto.password, 10);
-      delete (dto as any).password;
+      // remove password from dto to avoid accidental assignment below
+      delete (dto as unknown as { password?: string }).password;
     }
     Object.assign(user, dto);
     return user;
   }
 
   remove(id: number): void {
-    const index = this.users.findIndex(u => u.id === id);
-    if (index === -1) throw new NotFoundException(`User with id ${id} not found`);
+    const index = this.users.findIndex((u) => u.id === id);
+    if (index === -1)
+      throw new NotFoundException(`User with id ${id} not found`);
     this.users.splice(index, 1);
   }
 }

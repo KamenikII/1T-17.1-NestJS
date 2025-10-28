@@ -22,7 +22,6 @@ export class TasksService {
     return newTask;
   }
 
-
   findAll(): Task[] {
     return this.tasks;
   }
@@ -41,7 +40,8 @@ export class TasksService {
 
   remove(id: number): void {
     const index = this.tasks.findIndex((t) => t.id === id);
-    if (index === -1) throw new NotFoundException(`Task with id ${id} not found`);
+    if (index === -1)
+      throw new NotFoundException(`Task with id ${id} not found`);
     this.tasks.splice(index, 1);
   }
 }

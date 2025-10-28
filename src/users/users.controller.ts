@@ -1,9 +1,27 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete, UseGuards, Req } from '@nestjs/common';
-import { ApiTags, ApiOperation, ApiBearerAuth, ApiOkResponse, ApiCreatedResponse, ApiParam } from '@nestjs/swagger';
+import {
+  Controller,
+  Get,
+  Post,
+  Body,
+  Patch,
+  Param,
+  Delete,
+  UseGuards,
+  Req,
+} from '@nestjs/common';
+import {
+  ApiTags,
+  ApiOperation,
+  ApiBearerAuth,
+  ApiOkResponse,
+  ApiCreatedResponse,
+  ApiParam,
+} from '@nestjs/swagger';
 import { UsersService } from './users.service';
 import { CreateUserDto } from './dto/create-user.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
+import type { Request } from 'express';
 
 @ApiTags('users')
 @Controller('users')
@@ -35,7 +53,7 @@ export class UsersController {
   @ApiBearerAuth()
   @Get('me/profile')
   @ApiOperation({ summary: 'Get current user profile' })
-  me(@Req() req: any) {
+  me(@Req() req: Request & { user: { userId: number } }) {
     return this.usersService.findOne(req.user.userId);
   }
 

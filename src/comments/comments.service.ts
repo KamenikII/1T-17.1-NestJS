@@ -25,13 +25,14 @@ export class CommentsService {
   }
 
   findOne(id: number): Comment {
-    const comment = this.comments.find(c => c.id === id);
-    if (!comment) throw new NotFoundException(`Comment with id ${id} not found`);
+    const comment = this.comments.find((c) => c.id === id);
+    if (!comment)
+      throw new NotFoundException(`Comment with id ${id} not found`);
     return comment;
   }
 
   findByTask(taskId: number): Comment[] {
-    return this.comments.filter(c => c.taskId === taskId);
+    return this.comments.filter((c) => c.taskId === taskId);
   }
 
   update(id: number, dto: UpdateCommentDto): Comment {
@@ -41,8 +42,9 @@ export class CommentsService {
   }
 
   remove(id: number): void {
-    const index = this.comments.findIndex(c => c.id === id);
-    if (index === -1) throw new NotFoundException(`Comment with id ${id} not found`);
+    const index = this.comments.findIndex((c) => c.id === id);
+    if (index === -1)
+      throw new NotFoundException(`Comment with id ${id} not found`);
     this.comments.splice(index, 1);
   }
 }
