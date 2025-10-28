@@ -1,7 +1,8 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { Injectable, NotFoundException, ConflictException } from '@nestjs/common';
 import { CreateUserDto } from './dto/create-user.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
 import { User } from './entities/user.entity';
+import * as bcrypt from 'bcryptjs';
 
 @Injectable()
 export class UsersService {
@@ -9,10 +10,16 @@ export class UsersService {
   private nextId = 1;
 
   create(dto: CreateUserDto): User {
+    const existing = this.users.find(u => u.email.toLowerCase() === dto.email.toLowerCase());
+    if (existing) {
+      throw new ConflictException('Email already registered');
+    }
+    const passwordHash = bcrypt.hashSync(dto.password, 10);
     const newUser: User = {
       id: this.nextId++,
       name: dto.name,
       email: dto.email,
+      passwordHash,
       createdAt: new Date(),
     };
     this.users.push(newUser);
@@ -31,6 +38,10 @@ export class UsersService {
 
   update(id: number, dto: UpdateUserDto): User {
     const user = this.findOne(id);
+    if (dto.password) {
+      user.passwordHash = bcrypt.hashSync(dto.password, 10);
+      delete (dto as any).password;
+    }
     Object.assign(user, dto);
     return user;
   }
