@@ -14,6 +14,7 @@ export class CommentsService {
       taskId: dto.taskId,
       userId: dto.userId,
       text: dto.text,
+      author: '',
       createdAt: new Date(),
     };
     this.comments.push(newComment);

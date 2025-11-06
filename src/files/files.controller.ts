@@ -21,14 +21,14 @@ export class FilesController {
 
   @Post()
   @UseInterceptors(FileInterceptor('file'))
-  uploadSingle(@UploadedFile() file?: Express.Multer.File): StoredFile {
+  uploadSingle(@UploadedFile() file?: any): StoredFile {
     if (!file) throw new BadRequestException('No file uploaded');
     return this.filesService.record(file);
   }
 
   @Post('many')
   @UseInterceptors(FilesInterceptor('files', 10))
-  uploadMany(@UploadedFiles() files?: Express.Multer.File[]): StoredFile[] {
+  uploadMany(@UploadedFiles() files?: any[]): StoredFile[] {
     if (!files || files.length === 0) {
       throw new BadRequestException('No files uploaded');
     }

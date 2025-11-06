@@ -26,6 +26,7 @@ export class UsersService {
       name: dto.name,
       email: dto.email,
       passwordHash,
+      taskIds: [],
       createdAt: new Date(),
     };
     this.users.push(newUser);

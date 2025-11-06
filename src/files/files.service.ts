@@ -6,7 +6,7 @@ export class FilesService {
   private files: StoredFile[] = [];
   private nextId = 1;
 
-  record(file: Express.Multer.File): StoredFile {
+  record(file: any): StoredFile {
     const newRecord: StoredFile = {
       id: this.nextId++,
       originalName: file.originalname,
