@@ -10,6 +10,7 @@ import { AuthService } from './auth.service';
 import { UsersService } from '../users/users.service';
 import { CreateUserDto } from '../users/dto/create-user.dto';
 import { Public } from './jwt-auth.guard';
+import { LoginDto } from './dto/login.dto';
 
 @ApiTags('auth')
 @Controller('auth')
@@ -35,18 +36,9 @@ export class AuthController {
   @Public()
   @Post('login')
   @ApiOperation({ summary: 'Login and receive JWT access token' })
-  @ApiBody({
-    schema: {
-      type: 'object',
-      properties: {
-        email: { type: 'string', example: 'alice@example.com' },
-        password: { type: 'string', example: 'secret123' },
-      },
-      required: ['email', 'password'],
-    },
-  })
+  @ApiBody({ type: LoginDto })
   @ApiOkResponse({ description: 'Successful login' })
-  login(@Body() body: { email: string; password: string }) {
+  login(@Body() body: LoginDto) {
     return this.authService.login(body.email, body.password);
   }
 }
