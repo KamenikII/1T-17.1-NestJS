@@ -7,9 +7,10 @@ import { UsersModule } from './users/users.module';
 import { CommentsModule } from './comments/comments.module';
 import { AuthModule } from './auth/auth.module';
 import { JwtAuthGuard } from './auth/jwt-auth.guard';
+import { FilesModule } from './files/files.module';
 
 @Module({
-  imports: [TasksModule, UsersModule, CommentsModule, AuthModule],
+  imports: [TasksModule, UsersModule, CommentsModule, AuthModule, FilesModule],
   controllers: [AppController],
   providers: [AppService, { provide: APP_GUARD, useClass: JwtAuthGuard }],
 })
