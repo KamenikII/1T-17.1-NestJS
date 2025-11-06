@@ -10,6 +10,8 @@ import { CommentsModule } from './comments/comments.module';
 import { AuthModule } from './auth/auth.module';
 import { JwtAuthGuard } from './auth/jwt-auth.guard';
 import { FilesModule } from './files/files.module';
+import { QueueModule } from './queue/queue.module';
+import { HeavyModule } from './heavy/heavy.module';
 
 @Module({
   imports: [
@@ -25,6 +27,8 @@ import { FilesModule } from './files/files.module';
     CommentsModule,
     AuthModule,
     FilesModule,
+    QueueModule,
+    HeavyModule,
   ],
   controllers: [AppController],
   providers: [AppService, { provide: APP_GUARD, useClass: JwtAuthGuard }],
